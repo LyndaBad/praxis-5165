@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis 5165 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a calm exam workbook. Sticky tab bar, one content category on screen at a time, each subtopic a two-column card (notes left, diagram right) ending in an exam-style question. Category hue is the only strong color. */
+:root{
+  --bg:#f3f1fb; --surface:#ffffff; --sunk:#f5f6fc; --ink:#1a1f3a; --muted:#565d7a; --line:#dcdcee;
+  --c1:#3d4fe0; --c2:#00897b; --c3:#c2338b; --c4:#d9730d; --c5:#5b54c7;
+  --hero:#2a2f8f; --hero2:#5b2a9d; --heroink:#ffffff;
+  --ok:#15803d; --okbg:#dcf5e4; --bad:#c62828; --badbg:#fde4e1; --warnbg:#fff1c9; --warnink:#6b4a05;
+  --exbg:#e6effe; --exline:#3d6fe0; --lesbg:#f0e9fd; --lesline:#7c3aed; --calcbg:#e3f6ee; --qbg:#fbfbff;
+  --display:'Literata',Georgia,serif; --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --cat:var(--c1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0f1120; --surface:#191c30; --sunk:#14172a; --ink:#e9eaf6; --muted:#a0a6c2; --line:#2c3050;
+  --c1:#8c9bff; --c2:#3fd0c0; --c3:#f37cc0; --c4:#f6a24a; --c5:#a9a3ff;
+  --hero:#1d2170; --hero2:#43207a; --heroink:#ffffff;
+  --ok:#5fd38d; --okbg:#12331f; --bad:#ff8a80; --badbg:#3b1a18; --warnbg:#3a2e0d; --warnink:#f5d98a;
+  --exbg:#172544; --exline:#6f9bff; --lesbg:#251a45; --lesline:#a78bfa; --calcbg:#11301f; --qbg:#161930;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1120; --surface:#191c30; --sunk:#14172a; --ink:#e9eaf6; --muted:#a0a6c2; --line:#2c3050;
+  --c1:#8c9bff; --c2:#3fd0c0; --c3:#f37cc0; --c4:#f6a24a; --c5:#a9a3ff;
+  --hero:#1d2170; --hero2:#43207a; --heroink:#ffffff;
+  --ok:#5fd38d; --okbg:#12331f; --bad:#ff8a80; --badbg:#3b1a18; --warnbg:#3a2e0d; --warnink:#f5d98a;
+  --exbg:#172544; --exline:#6f9bff; --lesbg:#251a45; --lesline:#a78bfa; --calcbg:#11301f; --qbg:#161930;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h4{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem;font-weight:700}
+p{margin:0}
+a{color:var(--cat)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cat);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+.top{padding:28px 0 18px}
+.top h1{font-size:clamp(1.7rem,4vw,2.4rem)}
+.top .sub{color:var(--muted);max-width:62ch;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.15}
+.fact span{color:var(--muted);font-size:.86rem}
+
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px 10px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.overall{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;padding:8px 0}
+.view{padding:24px 0 64px}
+.view[hidden]{display:none}
+
+/* plan */
+.planbar{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:end;margin-bottom:22px}
+.planbar label{font-size:.86rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.planbar input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.planbar p{color:var(--muted);max-width:60ch;font-size:.95rem}
+.week{margin-bottom:28px}
+.wkhead{margin-bottom:10px}
+.wkn{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.wkhead h2{font-size:1.35rem}
+.wkhead p{color:var(--muted);max-width:68ch}
+.days{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.day{display:grid;grid-template-columns:150px 1fr auto;gap:14px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}
+.day:first-child{border-top:0}
+.daychk{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;cursor:pointer}
+.daychk input{width:18px;height:18px;accent-color:var(--ok);grid-row:span 2}
+.dn{font-weight:700}
+.dd{color:var(--muted);font-size:.84rem}
+.dt{font-weight:600}
+.dnote{color:var(--muted);font-size:.92rem}
+.dlinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dlinks a{font-size:.8rem;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink);background:var(--sunk)}
+.dlinks a:hover{border-color:var(--ink)}
+.mins{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:.72rem;font-weight:700;background:var(--warnbg);color:var(--warnink);border-radius:4px;padding:2px 7px;margin-left:4px;white-space:nowrap}
+.day.done .dt{text-decoration:line-through;color:var(--muted)}
+
+/* guide */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:22px}
+.chip{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cat);border-radius:10px;padding:10px 12px;cursor:pointer}
+.chip .cc{font-family:var(--display);font-weight:600;color:var(--cat);grid-row:span 2;font-size:1.25rem;align-self:center;min-width:1.4em}
+.chip .cn{font-weight:600;font-size:.92rem;line-height:1.25}
+.chip .cp{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--cat);box-shadow:inset 0 0 0 1px var(--cat)}
+[data-cat="c1"]{--cat:var(--c1)}[data-cat="c2"]{--cat:var(--c2)}[data-cat="c3"]{--cat:var(--c3)}[data-cat="c4"]{--cat:var(--c4)}[data-cat="c5"]{--cat:var(--c5)}
+.catsec[hidden]{display:none}
+.cathead h2{font-size:1.6rem}
+.cathead p{color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.jump a{font-size:.84rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.jump a span{color:var(--cat);font-weight:700}
+.jump a:hover{border-color:var(--cat)}
+.grp{font-size:1.15rem;margin:26px 0 0;color:var(--cat)}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--cat);border-radius:12px;margin-top:16px;scroll-margin-top:64px}
+.chead{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:16px 20px 0}
+.code{font-size:.78rem;font-weight:700;color:var(--cat);letter-spacing:.04em}
+.chead h3{font-size:1.3rem}
+.rev{display:flex;gap:7px;align-items:center;font-size:.86rem;color:var(--muted);cursor:pointer;white-space:nowrap;padding-top:4px}
+.rev input{width:18px;height:18px;accent-color:var(--ok)}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:14px 20px 18px}
+.cbody:has(.fcol){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:820px){.cbody:has(.fcol){grid-template-columns:minmax(0,1fr)}}
+.ccol{min-width:0;display:flex;flex-direction:column;gap:14px}
+.ccol>p{max-width:68ch}
+.know{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:7px}
+.know li{padding-left:2px;overflow-x:auto;overflow-y:hidden}
+.know li::marker{color:var(--cat)}
+.ex{background:var(--sunk);border-radius:10px;padding:12px 14px}
+.exq{font-weight:600}
+.exa{margin-top:6px;overflow-x:auto;overflow-y:hidden}
+.trap{background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.trap b{text-transform:uppercase;font-size:.72rem;letter-spacing:.08em;margin-right:6px}
+.kinds{margin:0;display:grid;gap:8px}
+.kinds dt{font-weight:700}
+.kinds dd{margin:0;color:var(--muted)}
+.fcol{min-width:0}
+.fig{margin:0 auto;background:var(--sunk);border-radius:10px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.mj{display:inline-block;max-width:100%;white-space:nowrap}
+.mj svg{overflow:visible}
+.mjd{display:block;text-align:center;margin:.6em 0}
+/* figure marks */
+.fig .ax,.fig .axc{stroke:var(--ink);stroke-width:1.3}
+.fig .gr{stroke:var(--line);stroke-width:1}
+.fig .cv{fill:none;stroke:var(--cat);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fig .cv2{fill:none;stroke:var(--muted);stroke-width:2.2}
+.fig .cvf{fill:none;stroke:var(--cat);stroke-width:2.4}
+.fig .acc,.fig .accl{stroke:var(--ink);stroke-width:2}
+.fig .accl{stroke:var(--cat);stroke-width:2.4}
+.fig .dash,.fig .dashl{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .ln{stroke:var(--ink);stroke-width:1.7}
+.fig .ln2{stroke:var(--muted);stroke-width:1.2}
+.fig .dot{fill:var(--ink)}
+.fig .dotO{fill:var(--sunk);stroke:var(--ink);stroke-width:2}
+.fig .shape{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.fig .shapeA{fill:color-mix(in srgb,var(--cat) 18%,transparent);stroke:var(--cat);stroke-width:2;stroke-linejoin:round}
+.fig .fillA,.fig .fill2{fill:color-mix(in srgb,var(--cat) 24%,transparent)}
+.fig .fill1{fill:color-mix(in srgb,var(--cat) 12%,transparent)}
+.fig .fill3{fill:color-mix(in srgb,var(--cat) 30%,transparent)}
+.fig .arc{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fig .arcA{fill:none;stroke:var(--cat);stroke-width:2}
+.fig .fl{color:var(--ink);overflow:visible}
+.tblwrap{overflow-x:auto}
+kbd{font-family:var(--body);font-size:.8em;font-weight:700;background:var(--ink);color:var(--bg);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.calc{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.calc p{margin-top:4px;line-height:1.75}
+.cbadge{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.calc-use{border-left-color:var(--ok)}.calc-use .cbadge{color:var(--ok)}
+.calc-check{border-left-color:var(--cat)}.calc-check .cbadge{color:var(--cat)}
+.calcbtn{margin-left:auto;font-weight:700;font-size:.9rem;text-decoration:none;color:var(--bg);background:var(--ink);border-radius:8px;padding:7px 14px;white-space:nowrap}
+.calcbtn.big{display:inline-block;margin:0;font-size:1rem;padding:10px 18px}
+.skills{border-collapse:collapse;width:100%}
+.skills th,.skills td{text-align:left;vertical-align:top;padding:9px 0;border-top:1px solid var(--line);line-height:1.75}
+.skills tr:first-child th,.skills tr:first-child td{border-top:0}
+.skills th{font-weight:600;padding-right:20px;width:32%}
+.tw{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.tw th,.tw td{border:1px solid var(--line);padding:6px 14px;text-align:right}
+.tw thead th,.tw tbody th{background:var(--sunk);text-align:left;font-weight:600}
+.tw tr:last-child td,.tw td:last-child{font-weight:600}
+
+/* questions */
+.qwrap{border-top:1px solid var(--line);padding:16px 20px 20px}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface)}
+
+.qhead{display:flex;gap:8px;margin-bottom:8px}
+.qkind{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.qkind.tk{color:var(--c5);border-color:var(--c5)}
+.qstem{max-width:70ch;overflow-x:auto;overflow-y:hidden}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:46px}
+.opt:hover{border-color:var(--muted)}
+.opt input{width:17px;height:17px;accent-color:var(--cat);margin:0}
+.optl{font-weight:700;color:var(--muted);font-size:.86rem}
+.optt{min-width:0;overflow-x:auto;overflow-y:hidden}
+.opt:has(input:checked){border-color:var(--cat);background:color-mix(in srgb,var(--cat) 7%,transparent)}
+.q.checked .opt.right{border-color:var(--ok);background:var(--okbg)}
+.q.checked .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.numrow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.numrow label{font-weight:600;font-size:.9rem}
+.numin{font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:min(100%,260px)}
+.qact{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.qset+.qset{margin-top:18px}
+.btn.again{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.vcount{color:var(--muted);font-size:.84rem}
+.q[hidden]{display:none}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer}
+.btn:hover{opacity:.88}
+.verdict{font-weight:700;margin-top:12px}
+.verdict:empty{display:none}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.why{margin-top:10px;background:var(--sunk);border-radius:8px;padding:10px 14px;overflow-x:auto}
+
+/* format */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.panel h2{font-size:1.2rem;margin-bottom:10px}
+.panel ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.panel p+p{margin-top:8px}
+.split{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.split td,.split th{padding:6px 0;border-bottom:1px solid var(--line);text-align:left}
+.split td:nth-child(n+2),.split th:nth-child(n+2){text-align:right}
+.split .sub td{color:var(--muted);padding-left:14px;font-size:.93rem}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.mem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.mem h3{font-size:1.05rem;margin-bottom:8px}
+.mem ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.mem li{overflow-x:auto;overflow-y:hidden}
+.sech{font-size:1.35rem;margin:30px 0 4px}
+.secp{color:var(--muted);max-width:68ch}
+.src{margin-top:28px;color:var(--muted);font-size:.9rem}
+@media (max-width:620px){
+  .day{grid-template-columns:1fr auto}
+  .daychk{grid-column:1/-1}
+  .chead{flex-direction:column}
+  body{font-size:16px}
+}
+
+/* colour layer */
+.top{background:linear-gradient(120deg,var(--hero),var(--hero2));color:var(--heroink);padding:30px 0 24px}
+.top .sub{color:var(--heroink);opacity:.88}
+.fact{border:0;border-top:5px solid var(--fc);background:var(--surface);color:var(--ink)}
+.fact b{color:var(--fc)}
+.fact:nth-child(1){--fc:var(--c1)}.fact:nth-child(2){--fc:var(--c2)}.fact:nth-child(3){--fc:var(--c3)}.fact:nth-child(4){--fc:var(--c4)}.fact:nth-child(5){--fc:var(--c5)}.fact:nth-child(6){--fc:var(--ok)}
+.tabs{background:var(--surface);border-bottom:2px solid var(--line)}
+.tab[aria-selected="true"]{color:var(--tc);border-bottom-color:var(--tc)}
+#tab-plan{--tc:var(--c1)}#tab-guide{--tc:var(--c2)}#tab-tests{--tc:var(--c3)}#tab-format{--tc:var(--c4)}
+.calcbtn{background:var(--c2);color:#fff}
+.btn{background:var(--c1);color:#fff}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .calcbtn{color:#0f1120}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .calcbtn{color:#0f1120}}
+.btn.again{background:none;color:var(--c1);border:1.5px solid var(--c1)}
+.btn:disabled{opacity:.45;cursor:default}
+.week:nth-of-type(1){--wk:var(--c1)}.week:nth-of-type(2){--wk:var(--c2)}.week:nth-of-type(3){--wk:var(--c3)}
+.wkn{display:inline-block;background:var(--wk);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.wkhead h2{color:var(--wk)}
+.days{border-left:5px solid var(--wk)}
+.dlinks a{background:color-mix(in srgb,var(--wk) 12%,var(--surface));border-color:color-mix(in srgb,var(--wk) 35%,var(--surface));color:var(--ink)}
+.dn{color:var(--wk)}
+.chip{background:color-mix(in srgb,var(--cat) 9%,var(--surface));border-color:color-mix(in srgb,var(--cat) 30%,var(--surface));border-left:6px solid var(--cat)}
+.chip[aria-pressed="true"]{background:var(--cat);border-color:var(--cat);box-shadow:none}
+.chip[aria-pressed="true"] .cc,.chip[aria-pressed="true"] .cn,.chip[aria-pressed="true"] .cp{color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"] .cc,:root[data-theme="dark"] .chip[aria-pressed="true"] .cn,:root[data-theme="dark"] .chip[aria-pressed="true"] .cp{color:#0f1120}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"] :is(.cc,.cn,.cp){color:#0f1120}}
+.cathead h2{color:var(--cat)}
+.jump a{background:color-mix(in srgb,var(--cat) 8%,var(--surface));border-color:color-mix(in srgb,var(--cat) 28%,var(--surface))}
+.card{border-top-width:6px;overflow:hidden}
+.chead{background:color-mix(in srgb,var(--cat) 11%,var(--surface));padding:14px 20px 12px}
+.chead h3{color:var(--ink)}
+.code{background:var(--cat);color:#fff;border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:4px}
+:root[data-theme="dark"] .code,:root[data-theme="dark"] .wkn{color:#0f1120}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.code,.wkn){color:#0f1120}}
+.ex{background:var(--exbg);border-left:4px solid var(--exline)}
+.ex h4{color:var(--exline)}
+.trap{border-left:4px solid var(--c4)}
+.calc{background:var(--calcbg)}
+.qwrap{background:color-mix(in srgb,var(--cat) 5%,var(--surface))}
+.qwrap>h4{color:var(--cat)}
+.q{background:var(--qbg);border-color:color-mix(in srgb,var(--cat) 30%,var(--line))}
+.why{background:var(--exbg)}
+.panel{border-top:5px solid var(--pc,var(--c1))}
+.fgrid .panel:nth-child(1){--pc:var(--c1)}.fgrid .panel:nth-child(2){--pc:var(--c2)}.fgrid .panel:nth-child(3){--pc:var(--c3)}.fgrid .panel:nth-child(4){--pc:var(--c4)}
+.mem{border-top:5px solid var(--mc)}
+.mem:nth-child(1){--mc:var(--c1)}.mem:nth-child(2){--mc:var(--c2)}.mem:nth-child(3){--mc:var(--c5)}.mem:nth-child(4){--mc:var(--c3)}.mem:nth-child(5){--mc:var(--c4)}
+.mem h3{color:var(--mc)}
+.sech{color:var(--c1)}
+kbd{background:var(--c5);color:#fff}
+/* lessons */
+.lesson{background:var(--lesbg);border-bottom:1px solid var(--line)}
+.lesson summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px}
+.lesson summary::-webkit-details-marker{display:none}
+.lbtn{background:var(--lesline);color:#fff;font-weight:700;border-radius:8px;padding:7px 14px}
+.lbtn::before{content:"\25B8  "}
+.lesson[open] .lbtn::before{content:"\25BE  "}
+.lhint{color:var(--muted);font-size:.9rem}
+.lbody{padding:2px 20px 18px;display:flex;flex-direction:column;gap:12px;max-width:78ch}
+.lidea{font-size:1.02rem;line-height:1.7}
+.lprob{background:var(--surface);border-left:4px solid var(--lesline);border-radius:8px;padding:10px 14px}
+.lprob b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lesline)}
+.lsteps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+.lsteps li{background:var(--surface);border-radius:8px;padding:8px 12px;overflow-x:auto}
+.lsteps li::marker{color:var(--lesline);font-weight:700}
+.lsteps li[hidden]{display:none}
+.lnext{align-self:flex-start;background:var(--lesline)}
+/* new question formats */
+.gridq{border-collapse:collapse;margin-top:12px}
+.gridq th,.gridq td{border:1px solid var(--line);padding:8px 16px;text-align:center}
+.gridq tbody th{text-align:left;font-weight:500}
+.gridq thead th{background:var(--sunk);font-size:.9rem}
+.gridq input{width:18px;height:18px;accent-color:var(--cat)}
+.q.checked .rowok{background:var(--okbg)}.q.checked .rowbad{background:var(--badbg)}
+.dropline{margin-top:12px}
+.dropsel{font:inherit;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+/* practice tests */
+[data-kind="full"]{--cat:var(--c5)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--cat);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tcard h3{font-size:1.1rem;color:var(--cat)}
+.tmeta{color:var(--muted);font-size:.9rem}
+.tlast{font-size:.9rem;color:var(--muted)}
+.tlast.done{color:var(--ok);font-weight:700}
+.tcard .btn{align-self:flex-start;margin-top:4px;background:var(--cat)}
+.secrow{margin-top:18px}
+.sname{font-size:1.1rem}
+.rbar{position:sticky;top:49px;z-index:4;background:var(--hero);color:#fff;border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.rleft{display:flex;flex-direction:column}
+.rleft span{font-size:.88rem;opacity:.85}
+.rright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;background:rgba(255,255,255,.16);border-radius:8px;padding:3px 12px}
+.timer.low{background:var(--bad);color:#fff}
+.rbar .btn{background:#fff;color:var(--hero)}
+.rbar .btn.again{background:none;color:#fff;border-color:#fff}
+.rconfirm{margin-top:12px;background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600}
+.rconfirm[hidden],.results[hidden]{display:none}
+.rmain{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin-top:16px;align-items:start}
+@media (max-width:820px){.rmain{grid-template-columns:minmax(0,1fr)}}
+.tq{--cat:var(--c5)}
+.tq+.tq{margin-top:14px}
+.qnum{font-weight:700;color:var(--c5);margin-right:4px}
+.rside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:120px}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.pal button{font:inherit;font-size:.82rem;font-variant-numeric:tabular-nums;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 0;cursor:pointer}
+.pal .ans{background:color-mix(in srgb,var(--c5) 22%,var(--surface));border-color:var(--c5)}
+.pal .mk{box-shadow:inset 0 -4px 0 var(--c4)}
+.pal .cur{outline:2.5px solid var(--ink);outline-offset:1px}
+.pal .good{background:var(--okbg);border-color:var(--ok)}.pal .bad{background:var(--badbg);border-color:var(--bad)}
+.pkey{font-size:.8rem;color:var(--muted);margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line)}
+.pk.a{background:color-mix(in srgb,var(--c5) 22%,var(--surface));border-color:var(--c5)}.pk.m{box-shadow:inset 0 -4px 0 var(--c4)}
+.rnav{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.markl{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.markl input{width:18px;height:18px;accent-color:var(--c4)}
+.review .rnav,.review #rCount,.review #rTimer,.review #rSubmit,.review #rExit,.review .pkey{display:none}
+.results{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c5);border-radius:12px;padding:18px 20px}
+.rscore b{font-family:var(--display);font-size:2.4rem;color:var(--c5);margin-right:14px}
+.rscore span{color:var(--muted)}
+.rtable{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}
+.rtable th{text-align:left;font-weight:600;padding:7px 0}
+.rtable td{padding:7px 0 7px 14px;white-space:nowrap}
+.rtable td:nth-child(3){width:40%}
+.rtable tr{border-top:1px solid var(--line)}
+.trow th{color:var(--c5)}
+.bar{display:block;height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--c2);border-radius:999px}
+.rnote{color:var(--muted);font-size:.93rem;max-width:72ch;margin-bottom:12px}
+</style>
+</head>
+<body>
+<!--CACHE-->
+<header class="top"><div class="wrap">
+  <h1>Praxis Mathematics 5165 study guide</h1>
+  <p class="sub">A three-week plan, a taught lesson and exam-style practice for every subtopic, and timed practice tests in the real format.</p>
+  <div class="facts">
+    <div class="fact"><b>66</b><span>questions, all on screen</span></div>
+    <div class="fact"><b>180 min</b><span>about 2 min 43 s per question</span></div>
+    <div class="fact"><b>159</b><span>North Carolina passing score, on a 100 to 200 scale</span></div>
+    <div class="fact"><b id="statRev">0 / 46</b><span>guide cards reviewed</span></div>
+    <div class="fact"><b id="statQ">0 / 48</b><span>check questions answered correctly</span></div>
+    <div class="fact"><b id="statT">0 / 14</b><span>practice tests taken</span></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" type="button" data-tab="plan" id="tab-plan" aria-controls="view-plan">3-week plan</button>
+  <button class="tab" role="tab" type="button" data-tab="guide" id="tab-guide" aria-controls="view-guide">Study guide</button>
+  <button class="tab" role="tab" type="button" data-tab="tests" id="tab-tests" aria-controls="view-tests">Practice tests</button>
+  <button class="tab" role="tab" type="button" data-tab="format" id="tab-format" aria-controls="view-format">Test format and formulas</button>
+  <a class="calcbtn" href="https://84plusce.ti.com" target="_blank" rel="noopener">TI-84 Plus CE</a>
+</div></nav>
+
+<main class="wrap">
+<section class="view" id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
+  <div class="planbar">
+    <label for="startDate">Day 1 is<input type="date" id="startDate" value="2026-11-30"></label>
+    <p>Weekdays are about an hour. The two long sessions each week sit on days 6 and 7, so start on a Monday to land them on the weekend. Tick a day when it is done.</p>
+  </div>
+  <!--PLAN-->
+</section>
+
+<section class="view" id="view-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+  <div class="chips" role="group" aria-label="Content categories"><!--CHIPS--></div>
+  <!--GUIDE-->
+</section>
+
+<section class="view" id="view-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+  <div id="lobby"><!--LOBBY--></div>
+  <div id="runner" hidden>
+    <div class="rbar">
+      <div class="rleft"><b id="rTitle"></b><span id="rCount"></span></div>
+      <div class="rright"><span id="rTimer" class="timer" aria-live="off"></span><button id="rSubmit" class="btn" type="button">Submit test</button><button id="rExit" class="btn again" type="button">Save and exit</button></div>
+    </div>
+    <div id="rConfirm" class="rconfirm" hidden><span id="rConfirmText"></span><button id="rYes" class="btn" type="button">Submit now</button><button id="rNo" class="btn again" type="button">Keep working</button></div>
+    <div id="rResults" class="results" hidden></div>
+    <div class="rmain">
+      <div id="rStage"><!--TESTS--></div>
+      <aside class="rside"><h4>Questions</h4><div id="rPal" class="pal"></div><p class="pkey"><span class="pk a"></span>answered <span class="pk m"></span>marked</p></aside>
+    </div>
+    <div class="rnav"><button id="rPrev" class="btn again" type="button">Previous</button><label class="markl" for="rMark"><input type="checkbox" id="rMark"> Mark for review</label><button id="rNext" class="btn" type="button">Next</button></div>
+  </div>
+</section>
+
+<section class="view" id="view-format" role="tabpanel" aria-labelledby="tab-format" hidden>
+  <div class="fgrid">
+    <div class="panel"><h2>What is on the test</h2>
+      <table class="split"><thead><tr><th>Category</th><th>Questions</th><th>Share</th></tr></thead><tbody>
+      <tr><td>I. Number &amp; Quantity and Algebra</td><td>20</td><td>30%</td></tr>
+      <tr class="sub"><td>Number &amp; Quantity</td><td>7</td><td>10%</td></tr>
+      <tr class="sub"><td>Algebra</td><td>13</td><td>20%</td></tr>
+      <tr><td>II. Functions and Calculus</td><td>20</td><td>30%</td></tr>
+      <tr class="sub"><td>Functions</td><td>13</td><td>20%</td></tr>
+      <tr class="sub"><td>Calculus</td><td>7</td><td>10%</td></tr>
+      <tr><td>III. Geometry</td><td>13</td><td>20%</td></tr>
+      <tr><td>IV. Statistics &amp; Probability</td><td>13</td><td>20%</td></tr>
+      </tbody></table>
+      <p style="margin-top:10px">About a quarter of these questions are set as teaching tasks. Counts are approximate, and ETS notes that some questions may not count toward the score.</p>
+    </div>
+    <div class="panel"><h2>Question types</h2>
+      <ul><li><b>Select one answer.</b> Most questions.</li>
+      <li><b>Select all that apply.</b> Every correct option must be chosen, with no extras.</li>
+      <li><b>Numeric entry.</b> Type a number, or a fraction with separate numerator and denominator boxes.</li>
+      <li><b>Other on-screen formats</b>, such as clicking part of a graphic or choosing from a drop-down.</li></ul>
+      <p style="margin-top:10px">The check questions in this guide use the first three types.</p>
+    </div>
+    <div class="panel"><h2>Help screen</h2>
+      <ul><li>The Help screen lists notation and formulas, including the Law of Sines, the Law of Cosines, volume and surface area formulas, and differentiation rules.</li>
+      <li>The same list is printed in the Study Companion, so read it once to see exactly what you get.</li>
+      <li>Treat it as a backup. Looking things up costs time you need for the questions.</li></ul>
+    </div>
+    <div class="panel"><h2>Pacing on the day</h2>
+      <ul><li>First pass: answer everything you can do in under two minutes. Mark the rest and move on.</li>
+      <li>Aim to finish the first pass with 45 minutes left.</li>
+      <li>Second pass: return to marked questions, longest last.</li>
+      <li>Answer every question. A blank and a wrong answer score the same.</li>
+      <li>You can take the test at a test center or at home. Book through your ETS account.</li></ul>
+    </div>
+  </div>
+  <h2 class="sech">The calculator: TI-84 Plus CE</h2>
+  <p class="secp">ETS lists the TI-84 Plus CE as the on-screen graphing calculator for Mathematics (5165). You cannot bring your own. Every subtopic card in the study guide says whether to use it and which keys to press.</p>
+  <div class="fgrid" style="margin-top:14px">
+    <div class="panel"><h2>Practice without paying</h2>
+      <ul><li><b>Borrow a handset.</b> A physical TI-84 Plus CE from your school's maths department has the same keys and menus as the on-screen version. This is the simplest free route.</li>
+      <li><b>Ask TI for the educator trial.</b> TI offers a free 90-day trial of TI-SmartView CE, the computer emulator. The web sign-up is paused, so request it from TI-Cares on 1-800-842-2737 with your school details.</li>
+      <li><b>Ask ETS.</b> The Study Companion mentions a free 30-day trial download. The ETS calculator page does not currently link one, so ask when you register.</li>
+      <li><b>Paid fallback.</b> TI's browser version needs a yearly licence. It is included free with a retail TI-84 Plus CE handset.</li></ul>
+      <p style="margin-top:12px"><a class="calcbtn big" href="https://84plusce.ti.com" target="_blank" rel="noopener">TI-84 Plus CE online (licence needed)</a></p>
+      <p style="margin-top:10px">More: <a href="https://praxis.ets.org/test-takers/test-day-calculator-use.html">ETS calculator policy</a> and the <a href="https://education.ti.com/html/eguides/graphing/84CE-Online-Calculator/EN/Content/Home_84CE_OLC.HTML">TI key-by-key guide</a>, which is free to read.</p>
+    </div>
+    <div class="panel"><h2>When to reach for it</h2>
+      <ul><li>Decide how to solve the question first, then decide whether the calculator helps. ETS says only some questions need it.</li>
+      <li>Best uses: intersections and zeros, tables of values, regression, normal areas, and long arithmetic.</li>
+      <li>Leave it alone for exact values, algebraic structure, proofs and teaching-task questions.</li>
+      <li>Never round a middle step. Keep the value on screen and continue with Ans.</li>
+      <li>If your result is not among the options, reread the question before recalculating.</li></ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>Eleven key skills</h2><div class="tblwrap"><table class="skills"><tbody><!--SKILLS--></tbody></table></div></div>
+  <h2 class="sech">Must-memorize list</h2>
+  <p class="secp">These are the results worth knowing cold so the Help screen stays a backup.</p>
+  <div class="memgrid"><!--MEM--></div>
+  <p class="src">Topic list and format from the ETS Praxis Mathematics (5165) Study Companion and test page: <a href="https://praxis.ets.org/test/mathematics-5165.html">praxis.ets.org/test/mathematics-5165.html</a>. Passing score from the UNC Charlotte licensure assessments guide, September 2025. The questions here are original practice written in the exam's style.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var COUNTS=/*COUNTS*/;
+  var KEY='praxis5165-v1', S={rev:{},plan:{},q:{},start:null,cat:'c1'};
+  try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in o) S[k]=o[k];}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  // tabs
+  var TABS=['plan','guide','tests','format'];
+  function show(tab,noHash){
+    if(TABS.indexOf(tab)<0) tab='plan';
+    TABS.forEach(function(t){$('#view-'+t).hidden=t!==tab; $('#tab-'+t).setAttribute('aria-selected',t===tab?'true':'false');});
+    if(!noHash){try{history.replaceState(null,'','#'+tab);}catch(e){location.hash=tab;}}
+  }
+  $$('.tab').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);});});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
+
+  // categories
+  function setCat(c){
+    S.cat=c; save();
+    $$('.catsec').forEach(function(s){s.hidden=s.dataset.cat!==c;});
+    $$('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===c?'true':'false');});
+  }
+  $$('.chip').forEach(function(b){b.addEventListener('click',function(){setCat(b.dataset.cat);});});
+
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-go]'); if(!a) return; e.preventDefault(); show(a.dataset.tabGo); window.scrollTo(0,0);});
+  // jump links
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault();
+    var card=document.getElementById('t-'+a.dataset.go); if(!card) return;
+    show('guide'); setCat(card.dataset.cat);
+    card.scrollIntoView({block:'start'});
+  });
+
+  // progress
+  function progress(){
+    var total=0, done=0;
+    Object.keys(COUNTS).forEach(function(c){
+      var ids=$$('.card[data-cat="'+c+'"]').map(function(x){return x.dataset.id;});
+      var d=ids.filter(function(i){return S.rev[i];}).length; total+=ids.length; done+=d;
+      var el=$('[data-prog="'+c+'"]'); if(el) el.textContent=d+'/'+ids.length+' reviewed';
+    });
+    $('#statRev').textContent=done+' / '+total;
+    var qs=$$('.qset'), ok=qs.filter(function(q){return S.q[q.dataset.qid]==='ok';}).length;
+    $('#statQ').textContent=ok+' / '+qs.length;
+  }
+  $$('.revbox').forEach(function(b){b.checked=!!S.rev[b.dataset.id]; b.addEventListener('change',function(){S.rev[b.dataset.id]=b.checked; save(); progress();});});
+
+  // plan
+  var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function dates(){
+    var v=$('#startDate').value, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    $$('[data-daydate]').forEach(function(el){
+      if(!m){el.textContent='';return;}
+      var d=new Date(+m[1],+m[2]-1,+m[3]+(+el.dataset.daydate-1));
+      el.textContent=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+    });
+  }
+  if(S.start) $('#startDate').value=S.start;
+  $('#startDate').addEventListener('change',function(){S.start=this.value; save(); dates();});
+  $$('.daybox').forEach(function(b){
+    var li=b.closest('.day'); b.checked=!!S.plan[b.dataset.day]; li.classList.toggle('done',b.checked);
+    b.addEventListener('change',function(){S.plan[b.dataset.day]=b.checked; li.classList.toggle('done',b.checked); save();});
+  });
+
+  // questions
+  function parseNum(s){
+    s=s.replace(/[\s,$%]/g,'').replace(/−/g,'-'); if(!s) return NaN;
+    var f=/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/.exec(s); if(f) return (+f[1])/(+f[2]);
+    return /^-?\d*\.?\d+$/.test(s)?+s:NaN;
+  }
+  function evalQ(q,reveal){
+    var type=q.dataset.type, ans=q.dataset.ans;
+    if(type==='num'){ var raw=$('.numin',q).value, x=parseNum(raw), a=+ans; return {answered:raw.trim()!=='', bad:isNaN(x), ok:!isNaN(x)&&Math.abs(x-a)<=0.005*Math.max(1,Math.abs(a))}; }
+    if(type==='drop'){ var v=$('.dropsel',q).value; return {answered:v!=='', ok:v===ans}; }
+    if(type==='grid'){ var want=ans.split(','), rows=$$('tbody tr',q), got=rows.map(function(r){var c=$('input:checked',r); return c?c.value:null;});
+      if(reveal) rows.forEach(function(r,i){r.classList.toggle('rowbad',got[i]!==want[i]); r.classList.toggle('rowok',got[i]===want[i]);});
+      return {answered:got.some(function(g){return g!==null;}), ok:got.every(function(g,i){return g===want[i];})}; }
+    var A=ans.split(','), picked=$$('input:checked',q).map(function(i){return i.value;});
+    if(reveal) $$('.opt',q).forEach(function(o){var i=$('input',o); o.classList.toggle('right',A.indexOf(i.value)>=0); o.classList.toggle('wrong',i.checked&&A.indexOf(i.value)<0);});
+    return {answered:picked.length>0, ok:picked.length===A.length&&picked.every(function(p){return A.indexOf(p)>=0;})};
+  }
+  function grade(q,set){
+    var v=$('.verdict',q), type=q.dataset.type, r=evalQ(q,false);
+    if(!r.answered||r.bad){ v.textContent=type==='num'?'Enter a number or a fraction such as 7/16.':'Choose an answer first.'; v.className='verdict no'; return; }
+    evalQ(q,true); q.classList.add('checked'); $('.why',q).hidden=false;
+    v.textContent=r.ok?'Correct.':(type==='multi'?'Not correct. You need every right option and no extras.':'Not correct. Here is how to get there:');
+    v.className='verdict '+(r.ok?'ok':'no');
+    S.q[set.dataset.qid]=r.ok?'ok':'no'; save(); progress();
+  }
+  function reset(q){
+    q.classList.remove('checked'); $('.why',q).hidden=true; var v=$('.verdict',q); v.textContent=''; v.className='verdict';
+    $$('input',q).forEach(function(i){ if(i.type==='text') i.value=''; else i.checked=false; });
+    $$('.opt',q).forEach(function(o){o.classList.remove('right','wrong');});
+    $$('tr',q).forEach(function(o){o.classList.remove('rowbad','rowok');}); $$('select',q).forEach(function(s){s.value='';});
+    $$('input,select',q).forEach(function(i){i.disabled=false;});
+  }
+  $$('.qset').forEach(function(set){
+    var qs=$$('.q',set), cur=0, count=$('.vcount',set);
+    qs.forEach(function(q){
+      var type=q.dataset.type;
+      if(type==='one') $$('input',q).forEach(function(i){i.addEventListener('change',function(){grade(q,set);});});
+      var c=$('.check',q); if(c) c.addEventListener('click',function(){grade(q,set);});
+      var n=$('.numin',q); if(n) n.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault(); grade(q,set);} });
+    });
+    $('.again',set).addEventListener('click',function(){
+      qs[cur].hidden=true; cur=(cur+1)%qs.length; reset(qs[cur]); qs[cur].hidden=false;
+      count.textContent='Version '+(cur+1)+' of '+qs.length;
+      var f=$('input',qs[cur]); if(f&&qs[cur].dataset.type==='num') f.focus();
+    });
+  });
+
+  // lessons
+  $$('.lesson').forEach(function(d){
+    var steps=$$('.lsteps li',d), b=$('.lnext',d), n=0;
+    b.addEventListener('click',function(){
+      if(n>=steps.length){ steps.forEach(function(s){s.hidden=true;}); n=0; b.textContent='Show the first step'; return; }
+      steps[n].hidden=false; n++; b.textContent=n>=steps.length?'Start again':'Show the next step';
+    });
+  });
+
+  // practice tests
+  var SUBN=/*SUBNAMES*/, T=null, tick=null;
+  if(!S.tests) S.tests={};
+  function fmt(s){ s=Math.max(0,s); var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+(h&&m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
+  function getVal(q){ var ty=q.dataset.type; if(ty==='num') return $('.numin',q).value; if(ty==='drop') return $('.dropsel',q).value; return $$('input',q).map(function(i){return i.checked?'1':'0';}).join(''); }
+  function setVal(q,v){ var ty=q.dataset.type; if(v==null) return; if(ty==='num') $('.numin',q).value=v; else if(ty==='drop') $('.dropsel',q).value=v; else $$('input',q).forEach(function(i,k){i.checked=v.charAt(k)==='1';}); }
+  function lobby(){
+    var taken=0, all=$$('[data-last]');
+    all.forEach(function(el){ var r=S.tests[el.dataset.last]; if(r){ taken++; el.textContent='Last score '+r.score+' / '+r.total+' ('+Math.round(100*r.score/r.total)+'%)'; el.classList.add('done'); } });
+    $$('[data-start]').forEach(function(b){ var id=b.dataset.start; b.textContent=(S.run&&S.run.id===id)?'Resume':(S.tests[id]?'Retake':'Start'); });
+    $('#statT').textContent=taken+' / '+all.length;
+  }
+  function paint(){
+    var qs=T.qs; qs.forEach(function(q,i){ q.hidden=i!==T.cur; });
+    $('#rCount').textContent='Question '+(T.cur+1)+' of '+qs.length;
+    $('#rMark').checked=!!T.marks[T.cur]; $('#rPrev').disabled=T.cur===0; $('#rNext').textContent=T.cur===qs.length-1?'Review and submit':'Next';
+    $$('#rPal button').forEach(function(b,i){ b.classList.toggle('cur',i===T.cur); b.classList.toggle('ans',evalQ(qs[i],false).answered); b.classList.toggle('mk',!!T.marks[i]); });
+  }
+  function persist(){ if(!T||T.done) return; S.run={id:T.id,cur:T.cur,left:T.left,marks:T.marks,vals:T.qs.map(getVal)}; save(); }
+  function start(id){
+    var set=$('.testset[data-test="'+id+'"]'), qs=$$('.tq',set), resume=S.run&&S.run.id===id?S.run:null;
+    $$('.testset').forEach(function(s){s.hidden=s!==set;});
+    qs.forEach(function(q,i){ reset(q); $('.qnum',q).textContent='Question '+(i+1); if(resume) setVal(q,resume.vals[i]); });
+    T={id:id,set:set,qs:qs,cur:resume?resume.cur:0,left:resume?resume.left:(+set.dataset.mins)*60,total:(+set.dataset.mins)*60,marks:resume?resume.marks:{},done:false};
+    $('#rTitle').textContent=set.dataset.title; $('#lobby').hidden=true; $('#runner').hidden=false; $('#runner').classList.remove('review'); $('#rResults').hidden=true; $('#rConfirm').hidden=true;
+    var pal=$('#rPal'); pal.innerHTML=''; qs.forEach(function(q,i){ var b=document.createElement('button'); b.type='button'; b.textContent=i+1; b.setAttribute('aria-label','Go to question '+(i+1)); b.addEventListener('click',function(){ if(T.done){ qs[i].scrollIntoView({block:'start'}); return; } T.cur=i; paint(); persist(); }); pal.appendChild(b); });
+    $('#rTimer').textContent=fmt(T.left); clearInterval(tick);
+    tick=setInterval(function(){ if(!T||T.done) return; T.left--; var el=$('#rTimer'); el.textContent=fmt(T.left); el.classList.toggle('low',T.left<=300); if(T.left%15===0) persist(); if(T.left<=0) finish(); },1000);
+    paint(); window.scrollTo(0,0);
+  }
+  function finish(){
+    clearInterval(tick); T.done=true; var qs=T.qs, score=0, by={}, teach=[0,0];
+    qs.forEach(function(q,i){
+      var r=evalQ(q,true), s=q.dataset.sub; by[s]=by[s]||[0,0]; by[s][1]++; if(r.ok){score++; by[s][0]++;}
+      if(q.dataset.teach==='1'){ teach[1]++; if(r.ok) teach[0]++; }
+      q.hidden=false; q.classList.add('checked'); $('.why',q).hidden=false;
+      var v=$('.verdict',q); v.textContent=r.ok?'Correct.':(r.answered?'Not correct.':'Not answered.'); v.className='verdict '+(r.ok?'ok':'no');
+      $$('input,select',q).forEach(function(x){x.disabled=true;});
+      var pb=$$('#rPal button')[i]; pb.className=r.ok?'good':'bad';
+    });
+    var pct=Math.round(100*score/qs.length), used=T.total-Math.max(0,T.left);
+    S.tests[T.id]={score:score,total:qs.length,when:new Date().toISOString().slice(0,10)}; S.run=null; save();
+    var rows=Object.keys(SUBN).filter(function(k){return by[k];}).map(function(k){ var p=Math.round(100*by[k][0]/by[k][1]); return '<tr><th>'+SUBN[k]+'</th><td>'+by[k][0]+' / '+by[k][1]+'</td><td><span class="bar"><span style="width:'+p+'%"></span></span></td><td>'+p+'%</td></tr>'; }).join('');
+    if(teach[1]) rows+='<tr class="trow"><th>Teaching-task questions</th><td>'+teach[0]+' / '+teach[1]+'</td><td><span class="bar"><span style="width:'+Math.round(100*teach[0]/teach[1])+'%"></span></span></td><td>'+Math.round(100*teach[0]/teach[1])+'%</td></tr>';
+    $('#rResults').innerHTML='<div class="rscore"><b>'+score+' / '+qs.length+'</b><span>'+pct+'% correct, in '+fmt(used)+'</span></div><table class="rtable"><tbody>'+rows+'</tbody></table><p class="rnote">ETS does not publish how raw marks convert to the 100 to 200 scale, and it changes from form to form. As a working target, aim for 75% or better here before you sit the real test. Every question is shown below with its explanation.</p><button class="btn" type="button" id="rBack">Back to practice tests</button>';
+    $('#rBack').addEventListener('click',exit);
+    $('#rResults').hidden=false; $('#rConfirm').hidden=true; $('#runner').classList.add('review'); lobby(); window.scrollTo(0,0);
+  }
+  function exit(){ clearInterval(tick); if(T&&!T.done) persist(); if(T){ T.qs.forEach(function(q){q.hidden=true;}); T.set.hidden=true; } T=null; $('#runner').hidden=true; $('#lobby').hidden=false; lobby(); window.scrollTo(0,0); }
+  $$('[data-start]').forEach(function(b){b.addEventListener('click',function(){start(b.dataset.start);});});
+  $('#rPrev').addEventListener('click',function(){ if(T.cur>0){T.cur--; paint(); persist();} });
+  $('#rNext').addEventListener('click',function(){ if(T.cur<T.qs.length-1){T.cur++; paint(); persist(); window.scrollTo(0,$('#runner').offsetTop-60);} else ask(); });
+  $('#rMark').addEventListener('change',function(){ T.marks[T.cur]=this.checked; paint(); persist(); });
+  $('#rStage').addEventListener('change',function(){ if(T&&!T.done){ paint(); persist(); } });
+  $('#rStage').addEventListener('input',function(){ if(T&&!T.done) paint(); });
+  function ask(){ var un=T.qs.filter(function(q){return !evalQ(q,false).answered;}).length; $('#rConfirmText').textContent=(un?un+' question'+(un===1?' is':'s are')+' unanswered. ':'All questions are answered. ')+'Submit the test for marking?'; $('#rConfirm').hidden=false; $('#rConfirm').scrollIntoView({block:'center'}); }
+  $('#rSubmit').addEventListener('click',ask); $('#rYes').addEventListener('click',finish); $('#rNo').addEventListener('click',function(){$('#rConfirm').hidden=true;});
+  $('#rExit').addEventListener('click',exit);
+  lobby();
+
+  setCat(COUNTS[S.cat]?S.cat:'c1'); dates(); progress();
+  show(location.hash.slice(1)||'plan',true);
+})();
+</script>
+</body>
+</html>
