@@ -1,6 +1,6 @@
 # Praxis Mathematics 5165 study guide
 
-Three-week plan, 45 subtopic cards with exam-style questions, and TI-84 Plus CE guidance.
+Three-month plan, 45 subtopic cards with exam-style questions, and TI-84 Plus CE guidance.
 
 Live site: https://lyndabad.github.io/praxis-5165/
 

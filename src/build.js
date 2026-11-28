@@ -333,10 +333,10 @@ guide += `<section class="catsec" data-cat="c5"><div class="cathead"><h2>Tasks o
 <div class="qwrap"><h4>Exam-style checks</h4>${teach.qs.map(q => question(q, q.id)).join('')}</div></article></section>`;
 
 const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const planHtml = plan.map(w => `<section class="week"><div class="wkhead"><span class="wkn">Week ${w.wk}</span><h2>${esc(w.title)}</h2><p>${esc(w.goal)}</p></div>
-<ol class="days">${w.days.map(d => `<li class="day"><label class="daychk"><input type="checkbox" class="daybox" id="day-${d.n}" data-day="${d.n}"><span class="dn">Day ${d.n}</span><span class="dd" data-daydate="${d.n}"></span></label>
-<div class="dmain"><p class="dt">${esc(d.t)}${d.tag ? ` <span class="tag">${d.tag}</span>` : ''}</p>${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ''}
-${d.tests ? '<p class="dlinks"><a href="#tests" data-tab-go="tests">Open practice tests</a></p>' : ''}${d.ids ? `<p class="dlinks">${d.ids.map(i => `<a href="#" data-go="${i}">${i === 'T' ? 'Teaching tasks' : byId[i].code}</a>`).join('')}</p>` : ''}</div><span class="mins">${d.mins} min</span></li>`).join('')}</ol></section>`).join('');
+const planHtml = plan.map(w => `<section class="week" data-cat="${w.c}"><div class="wkhead"><span class="wkn">Week ${w.wk}</span><span class="wkdate" data-weekdate="${w.wk}"></span><h2>${esc(w.title)}</h2><p>${esc(w.goal)}</p></div>
+<ol class="days">${w.days.map((d, i) => `<li class="day"><label class="daychk"><input type="checkbox" class="daybox" id="day-${w.wk}-${i + 1}" data-day="w${w.wk}s${i + 1}"><span class="dn">Session ${i + 1}</span></label>
+<div class="dmain"><p class="dt">${esc(d.t)}${d.tests ? ' <span class="tag">Practice test</span>' : ''}</p>
+${d.tests ? '<p class="dlinks"><a href="#tests" data-tab-go="tests">Open practice tests</a></p>' : ''}${d.ids ? `<p class="dlinks">${d.ids.map(i2 => `<a href="#" data-go="${i2}">${i2 === 'T' ? 'Teaching tasks' : byId[i2].code}</a>`).join('')}</p>` : ''}</div><span class="mins">${d.mins} min</span></li>`).join('')}</ol></section>`).join('');
 
 const memHtml = memorize.map(([h, fs_]) => `<div class="mem"><h3>${esc(h)}</h3><ul>${fs_.map(f => `<li>${md(f)}</li>`).join('')}</ul></div>`).join('');
 

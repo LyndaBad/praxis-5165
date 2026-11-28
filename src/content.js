@@ -621,38 +621,33 @@ const teach = {
   ],
 };
 
-// 3-week plan. ids link to guide cards.
+// 3-month plan: 12 weeks, about four short sessions a week. ids link to guide cards.
+const S = (t, mins, o = {}) => ({ t, mins, ...o });
 const plan = [
-  { wk: 1, title: 'Cover every content area', goal: 'Work through the cards for Number, Algebra, Functions, Calculus and Geometry. Answer each check question before reading the explanation.',
-    days: [
-      { n: 1, mins: 60, t: 'Set up, then Number & Quantity', ids: ['IA1', 'IA2', 'IA3', 'IA4'], note: 'Get hold of a TI-84 Plus CE (free routes are on the Test format tab) and try the eleven key skills.' },
-      { n: 2, mins: 60, t: 'Algebra: expressions, equations, systems', ids: ['IB1', 'IB2', 'IB3', 'IB4', 'IB5'] },
-      { n: 3, mins: 60, t: 'Algebra: lines, polynomials, rational expressions', ids: ['IB6', 'IB7', 'IB8', 'IB9'] },
-      { n: 4, mins: 75, t: 'Functions: concept, features, models', ids: ['IIA1', 'IIA2', 'IIA3', 'IIA4', 'IIA5'] },
-      { n: 5, mins: 60, t: 'Functions: logs and trigonometry', ids: ['IIA6', 'IIA7', 'IIA8', 'IIA9'] },
-      { n: 6, mins: 120, t: 'Calculus, then start Geometry', ids: ['IIB1', 'IIB2', 'IIB3', 'IIB4', 'IIB5', 'III1', 'III2', 'III3'] },
-      { n: 7, mins: 120, t: 'Finish Geometry', ids: ['III4', 'III5', 'III6', 'III7', 'III8', 'III9', 'III10'] },
-    ] },
-  { wk: 2, title: 'Finish content, start timed practice', goal: 'Complete Statistics & Probability, then move to timed section tests at exam pace: 2 minutes 43 seconds per question.',
-    days: [
-      { n: 8, mins: 60, t: 'Statistics', ids: ['IV1', 'IV2', 'IV3', 'IV4'] },
-      { n: 9, mins: 60, t: 'Probability', ids: ['IV5', 'IV6', 'IV7', 'IV8'] },
-      { n: 10, mins: 60, t: 'Tasks of Teaching questions, then redo every check question you missed', ids: ['T'] },
-      { n: 11, mins: 70, t: 'Section tests: Number & Quantity, then Algebra', tag: 'Practice test', note: '10 questions in 27 minutes, then 15 questions in 41 minutes.', tests: true },
-      { n: 12, mins: 70, t: 'Section tests: Functions, then Calculus', tag: 'Practice test', note: '15 questions in 41 minutes, then 10 questions in 27 minutes.', tests: true },
-      { n: 13, mins: 200, t: 'Full practice test 1: 66 questions in 3 hours', tag: 'Practice test', note: 'One sitting, TI-84 Plus CE only, no notes.', tests: true },
-      { n: 14, mins: 90, t: 'Review test 1 question by question, then take the Geometry section test', tag: 'Practice test', tests: true },
-    ] },
-  { wk: 3, title: 'Repair weak spots and rehearse', goal: 'Spend the week on the subtopics your first full test exposed, then prove it with a second full test.',
-    days: [
-      { n: 15, mins: 60, t: 'Statistics & Probability section test, then reread cards for your weakest area', tag: 'Practice test', tests: true },
-      { n: 16, mins: 60, t: 'Second weakest area: Teach me lessons, then its section test, form B', tag: 'Practice test', tests: true },
-      { n: 17, mins: 60, t: 'Form B of the two section tests with your lowest scores', tag: 'Practice test', tests: true },
-      { n: 18, mins: 45, t: 'TI-84 Plus CE fluency: graph, intersect, tables, regression, normal areas' },
-      { n: 19, mins: 30, t: 'Read the must-memorize list once. Early night.' },
-      { n: 20, mins: 200, t: 'Full practice test 2: 66 questions in 3 hours', tag: 'Practice test', tests: true },
-      { n: 21, mins: 45, t: 'Review test 2, then stop. Sit the real test in the next few days.' },
-    ] },
+  { wk: 1, c: 'c1', title: 'Number & Quantity', goal: 'Start every card with Teach me this, then the notes, then the check question.',
+    days: [S('Real numbers, radicals and exponents', 45, { ids: ['IA1', 'IA2'] }), S('Units and complex numbers', 45, { ids: ['IA3', 'IA4'] }), S('Bring the TI-84 Plus CE home and try the eleven key skills on the Test format tab', 30), S('Section test: Number & Quantity, form A', 30, { tests: true })] },
+  { wk: 2, c: 'c1', title: 'Algebra: expressions and equations', goal: 'Algebra is 13 of the 66 questions, so it gets two weeks.',
+    days: [S('Equivalent forms and writing equations', 45, { ids: ['IB1', 'IB2'] }), S('Solving equations and inequalities', 40, { ids: ['IB3'] }), S('Systems and average rate of change', 45, { ids: ['IB4', 'IB5'] }), S('Redo every check question you missed, using Try with new numbers', 30)] },
+  { wk: 3, c: 'c1', title: 'Algebra: lines, polynomials, rational expressions', goal: 'Finish Algebra and test it.',
+    days: [S('Linear equations and polynomial zeros', 45, { ids: ['IB6', 'IB7'] }), S('Rational expressions and extraneous solutions', 45, { ids: ['IB8', 'IB9'] }), S('Section test: Algebra, form A', 45, { tests: true }), S('Review the test question by question and reread the cards you missed', 30)] },
+  { wk: 4, c: 'c2', title: 'Functions: concept, graphs and models', goal: 'Functions is another 13 questions. Use the calculator notes on these cards.',
+    days: [S('Function concept and key features', 45, { ids: ['IIA1', 'IIA2'] }), S('Sequences and modeling', 40, { ids: ['IIA3'] }), S('Transformations, inverses and composition', 40, { ids: ['IIA4'] }), S('Linear, quadratic and exponential models', 40, { ids: ['IIA5'] })] },
+  { wk: 5, c: 'c2', title: 'Functions: logarithms and trigonometry', goal: 'Finish Functions and test it.',
+    days: [S('Logarithms', 40, { ids: ['IIA6'] }), S('Unit circle', 45, { ids: ['IIA7'] }), S('Periodic models and solving equations', 45, { ids: ['IIA8', 'IIA9'] }), S('Section test: Functions, form A', 45, { tests: true })] },
+  { wk: 6, c: 'c2', title: 'Calculus', goal: 'Seven questions. Know the ideas and the calculator shortcuts.',
+    days: [S('Limits and the derivative', 45, { ids: ['IIB1', 'IIB2'] }), S('Continuity, differentiation and integration', 45, { ids: ['IIB3', 'IIB4'] }), S('Graph behavior and area', 40, { ids: ['IIB5'] }), S('Section test: Calculus, form A', 30, { tests: true })] },
+  { wk: 7, c: 'c3', title: 'Geometry: shapes, transformations and proof', goal: 'Geometry is 13 questions and the area least like IB teaching, so it gets two weeks.',
+    days: [S('Lines, angles and polygons', 45, { ids: ['III1', 'III2'] }), S('Transformations', 40, { ids: ['III3'] }), S('Congruence and similarity', 40, { ids: ['III4'] }), S('Proofs', 40, { ids: ['III5'] })] },
+  { wk: 8, c: 'c3', title: 'Geometry: trigonometry, circles and measurement', goal: 'Finish Geometry and test it.',
+    days: [S('Triangle trigonometry and circles', 45, { ids: ['III6', 'III7'] }), S('Coordinate geometry, perimeter and area', 45, { ids: ['III8', 'III9'] }), S('Solids', 35, { ids: ['III10'] }), S('Section test: Geometry, form A', 45, { tests: true })] },
+  { wk: 9, c: 'c4', title: 'Statistics', goal: 'Study design and inference are worth extra care.',
+    days: [S('Study design and single-variable data', 45, { ids: ['IV1', 'IV2'] }), S('Two-way tables and regression', 45, { ids: ['IV3', 'IV4'] }), S('Tasks of Teaching questions', 40, { ids: ['T'] }), S('Catch-up: any card not yet ticked Reviewed', 30)] },
+  { wk: 10, c: 'c4', title: 'Probability', goal: 'Finish the content. Every card should be ticked by the end of this week.',
+    days: [S('Probability rules and counting', 45, { ids: ['IV5', 'IV6'] }), S('Expected value and normal distributions', 45, { ids: ['IV7', 'IV8'] }), S('Section test: Statistics & Probability, form A', 45, { tests: true }), S('Review the test and reread the cards you missed', 30)] },
+  { wk: 11, c: 'c5', title: 'First full test', goal: 'Find out where you stand under real timing: 2 minutes 43 seconds per question.',
+    days: [S('Full practice test 1: 66 questions in 3 hours, one sitting, TI-84 Plus CE only', 190, { tests: true }), S('Review every missed question and note its subtopic code', 60, { tests: true }), S('Form B section test for your lowest content area', 45, { tests: true }), S('Form B section test for your second lowest area', 45, { tests: true })] },
+  { wk: 12, c: 'c5', title: 'Final week', goal: 'Repair, rehearse once more, then sit the test.',
+    days: [S('Teach me lessons and new-number questions for every subtopic you missed', 60), S('Full practice test 2: 66 questions in 3 hours', 190, { tests: true }), S('Review test 2, then read the must-memorize list', 60, { tests: true }), S('Light session: calculator skills only. Sit the real test within the next few days.', 30)] },
 ];
 
 const memorize = [

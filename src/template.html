@@ -243,7 +243,9 @@ kbd{font-family:var(--body);font-size:.8em;font-weight:700;background:var(--ink)
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .calcbtn{color:#0f1120}}
 .btn.again{background:none;color:var(--c1);border:1.5px solid var(--c1)}
 .btn:disabled{opacity:.45;cursor:default}
-.week:nth-of-type(1){--wk:var(--c1)}.week:nth-of-type(2){--wk:var(--c2)}.week:nth-of-type(3){--wk:var(--c3)}
+.week{--wk:var(--cat)}
+.wkdate{color:var(--muted);font-size:.86rem;margin-left:10px}
+.day{grid-template-columns:120px 1fr auto}
 .wkn{display:inline-block;background:var(--wk);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:6px}
 .wkhead h2{color:var(--wk)}
 .days{border-left:5px solid var(--wk)}
@@ -361,7 +363,7 @@ kbd{background:var(--c5);color:#fff}
 <!--CACHE-->
 <header class="top"><div class="wrap">
   <h1>Praxis Mathematics 5165 study guide</h1>
-  <p class="sub">A three-week plan, a taught lesson and exam-style practice for every subtopic, and timed practice tests in the real format.</p>
+  <p class="sub">A three-month plan, a taught lesson and exam-style practice for every subtopic, and timed practice tests in the real format.</p>
   <div class="facts">
     <div class="fact"><b>66</b><span>questions, all on screen</span></div>
     <div class="fact"><b>180 min</b><span>about 2 min 43 s per question</span></div>
@@ -373,7 +375,7 @@ kbd{background:var(--c5);color:#fff}
 </div></header>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
-  <button class="tab" role="tab" type="button" data-tab="plan" id="tab-plan" aria-controls="view-plan">3-week plan</button>
+  <button class="tab" role="tab" type="button" data-tab="plan" id="tab-plan" aria-controls="view-plan">3-month plan</button>
   <button class="tab" role="tab" type="button" data-tab="guide" id="tab-guide" aria-controls="view-guide">Study guide</button>
   <button class="tab" role="tab" type="button" data-tab="tests" id="tab-tests" aria-controls="view-tests">Practice tests</button>
   <button class="tab" role="tab" type="button" data-tab="format" id="tab-format" aria-controls="view-format">Test format and formulas</button>
@@ -383,8 +385,8 @@ kbd{background:var(--c5);color:#fff}
 <main class="wrap">
 <section class="view" id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
   <div class="planbar">
-    <label for="startDate">Day 1 is<input type="date" id="startDate" value="2026-11-30"></label>
-    <p>Weekdays are about an hour. The two long sessions each week sit on days 6 and 7, so start on a Monday to land them on the weekend. Tick a day when it is done.</p>
+    <label for="startDate">Week 1 starts<input type="date" id="startDate" value="2026-11-30"></label>
+    <p>Twelve weeks, about four sessions a week of 30 to 45 minutes. Do them on whichever days suit you and tick each one off. Only the two full tests in weeks 11 and 12 need a three-hour block.</p>
   </div>
   <!--PLAN-->
 </section>
@@ -526,10 +528,10 @@ kbd{background:var(--c5);color:#fff}
   var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function dates(){
     var v=$('#startDate').value, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
-    $$('[data-daydate]').forEach(function(el){
+    $$('[data-weekdate]').forEach(function(el){
       if(!m){el.textContent='';return;}
-      var d=new Date(+m[1],+m[2]-1,+m[3]+(+el.dataset.daydate-1));
-      el.textContent=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+      var k=(+el.dataset.weekdate-1)*7, a=new Date(+m[1],+m[2]-1,+m[3]+k), z=new Date(+m[1],+m[2]-1,+m[3]+k+6);
+      el.textContent=a.getDate()+' '+MN[a.getMonth()]+' to '+z.getDate()+' '+MN[z.getMonth()];
     });
   }
   if(S.start) $('#startDate').value=S.start;
